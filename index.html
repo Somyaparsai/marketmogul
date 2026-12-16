@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketMogul — Building The Future Of Wealth | Bharat Wealth Solutions Pvt Ltd</title>
+  <meta name="description" content="AI-powered financial intelligence, startup fundraising, B2B growth advisory, and private wealth ecosystems under Bharat Wealth Solutions Pvt Ltd." />
+  <meta property="og:title" content="MarketMogul — Building The Future Of Wealth" />
+  <meta property="og:description" content="The operating system for the next generation of capital, startups, AI, and wealth." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06070B',
+            surface: '#0E1118',
+            surfaceHover: '#131722',
+            sapphire: '#0078FF',
+            cyanGlow: '#00B8FF',
+            champagne: '#D4AF37',
+            ivory: '#F5F7FA',
+            muted: '#94A3B8',
+            emeraldMint: '#10B981',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #06070B;
+      --bg-surface: #0E1118;
+      --border-glass: rgba(255, 255, 255, 0.07);
+      --sapphire: #0078FF;
+      --cyan: #00B8FF;
+      --gold: #D4AF37;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F5F7FA;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Calm ambient lighting — zero harsh neon clutter */
+    .ambient-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 120, 255, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(0, 184, 255, 0.05) 0%, transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(212, 175, 55, 0.04) 0%, transparent 45%);
+    }
+
+    .glass-border { border: 1px solid var(--border-glass); }
+    .glass-border-b { border-bottom: 1px solid var(--border-glass); }
+    .glass-border-t { border-top: 1px solid var(--border-glass); }
+
+    /* Preloader (1.4s smooth sequence) */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #06070B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-track {
+      width: 220px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 28px;
+    }
+    .preloader-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0078FF, #00B8FF);
+      box-shadow: 0 0 14px rgba(0, 184, 255, 0.7);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 3D Magnetic Tilt Cards (auto-disabled on touch) */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tilt-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.06), transparent 60%);
+    }
+    .tilt-card:hover::after { opacity: 1; }
+    .tilt-card:hover {
+      border-color: rgba(0, 184, 255, 0.28);
+      box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.75);
+    }
+
+    /* True Multi-Page Views */
+    .page-view {
+      display: none;
+      animation: pageFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-view.active { display: block; }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MogulX Orbital Rings */
+    .orbital-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+      animation: orbitSpin 22s linear infinite;
+    }
+    .orbital-ring.reverse { animation-direction: reverse; animation-duration: 16s; }
+    @keyframes orbitSpin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Subtle Ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerSlide 36s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes tickerSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Typing Dots */
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #94A3B8;
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .logo-blend {
+      mix-blend-mode: screen;
+      object-fit: contain;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #06070B; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sapphire/30 selection:text-ivory">
+
+  <div class="ambient-aura"></div>
+
+  <!-- ==================== 1.4s MARKETMOGUL PRELOADER ==================== -->
+  <div id="preloader" aria-label="Loading MarketMogul">
+    <div data-logo="mm-preloader" class="h-28 flex items-center justify-center"></div>
+    <div class="preloader-track">
+      <div id="preloaderFill" class="preloader-fill"></div>
+    </div>
+    <div id="preloaderText" class="font-mono text-[10px] tracking-[0.24em] text-muted uppercase mt-4">
+      INITIALIZING MARKETMOGUL
+    </div>
+  </div>
+
+  <!-- ==================== CLEAN CLIENT-FACING STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl glass-border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- MarketMogul Logo -->
+      <button onclick="navigateTo('home', 'Navbar Logo')" class="flex items-center focus:outline-none cursor-pointer shrink-0" aria-label="MarketMogul Home">
+        <div data-logo="mm-nav" class="h-10 flex items-center"></div>
+      </button>
+
+      <!-- Desktop Navigation Pills -->
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface/90 glass-border" aria-label="Primary Navigation">
+        <button data-nav="home" onclick="navigateTo('home', 'Nav: Home')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-sapphire text-ivory">Home</button>
+        <button data-nav="ecosystem" onclick="navigateTo('ecosystem', 'Nav: Ecosystem')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-muted hover:text-ivory">Ecosystem</button>
+        <button data-nav="services" onclick="navigateTo('services', 'Nav: Services')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-muted hover:text-ivory">Services</button>
+        <button data-nav="how-we-work" onclick="navigateTo('how-we-work', 'Nav: How We Work')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-muted hover:text-ivory">How We Work</button>
+        <button data-nav="founder" onclick="navigateTo('founder', 'Nav: Founder')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-muted hover:text-ivory">Founder</button>
+        <button data-nav="markets" onclick="navigateTo('markets', 'Nav: Markets & AI')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-muted hover:text-ivory">Markets &amp; AI</button>
+        <button data-nav="contact" onclick="navigateTo('contact', 'Nav: Apply & Contact')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-muted hover:text-ivory">Apply &amp; Contact</button>
+      </nav>
+
+      <!-- Right CTA + Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openBookingTab('Navbar CTA: Book Call')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sapphire hover:bg-blue-500 text-ivory text-xs font-semibold transition shadow-lg shadow-sapphire/20 cursor-pointer">
+          Book Strategy Call
+        </button>
+
+        <button onclick="toggleMobileDrawer()" class="lg:hidden p-2 rounded-full bg-surface glass-border text-muted hover:text-ivory cursor-pointer" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden glass-border-t bg-surface/95 backdrop-blur-xl px-4 py-4 space-y-1">
+      <button onclick="navigateTo('home', 'Mobile Nav: Home')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-ivory hover:bg-white/5 cursor-pointer">Home</button>
+      <button onclick="navigateTo('ecosystem', 'Mobile Nav: Ecosystem')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ivory hover:bg-white/5 cursor-pointer">Ecosystem</button>
+      <button onclick="navigateTo('services', 'Mobile Nav: Services')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ivory hover:bg-white/5 cursor-pointer">Services</button>
+      <button onclick="navigateTo('how-we-work', 'Mobile Nav: How We Work')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ivory hover:bg-white/5 cursor-pointer">How We Work</button>
+      <button onclick="navigateTo('founder', 'Mobile Nav: Founder')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ivory hover:bg-white/5 cursor-pointer">Founder — Somya Parsai</button>
+      <button onclick="navigateTo('markets', 'Mobile Nav: Markets & AI')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ivory hover:bg-white/5 cursor-pointer">Markets &amp; AI</button>
+      <button onclick="navigateTo('contact', 'Mobile Nav: Apply & Contact')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ivory hover:bg-white/5 cursor-pointer">Apply &amp; Contact</button>
+    </div>
+  </header>
+
+  <!-- ==================== 7 TRUE MULTI-PAGE VIEWS ==================== -->
+  <main class="relative z-10 flex-1">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view active">
+      <!-- Subtle Live Market Strip -->
+      <div class="glass-border-b bg-surface/40 py-2.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex items-center gap-4">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow shrink-0 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldMint animate-pulse"></span>
+            LIVE MARKETS
+          </span>
+          <div class="ticker-wrap flex-1">
+            <div id="homeTickerTrack" class="ticker-track"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24">
+        <!-- Editorial Hero -->
+        <div class="max-w-4xl mb-14">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface glass-border text-xs font-medium text-champagne mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            A Bharat Wealth Solutions Pvt Ltd Enterprise
+          </div>
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-tight leading-[1.06] text-ivory mb-6">
+            Building The <span class="italic font-normal text-cyanGlow">Future</span> Of Wealth.
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-8">
+            AI-powered financial intelligence, startup fundraising, B2B growth execution, and private wealth advisory — engineered for founders, operators, and modern investors who demand real outcomes.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <button onclick="trackAndNavigate('ecosystem', 'Hero CTA: Explore Ecosystem')" class="px-6 py-3.5 rounded-2xl bg-sapphire hover:bg-blue-500 text-ivory text-sm font-semibold transition shadow-lg shadow-sapphire/25 cursor-pointer">
+              Explore Ecosystem &rarr;
+            </button>
+            <button onclick="openBookingTab('Hero CTA: Book Strategy Call')" class="px-6 py-3.5 rounded-2xl bg-surface hover:bg-surfaceHover glass-border text-ivory text-sm font-medium transition cursor-pointer">
+              Book Strategy Call
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Real, High-Trust Value Metrics (Zero Fake AUM Numbers) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          <div class="tilt-card rounded-2xl bg-surface glass-border p-6">
+            <div class="font-mono text-xs text-cyanGlow mb-2">01</div>
+            <div class="font-sans text-xl sm:text-2xl font-bold text-ivory">5 Integrated Verticals</div>
+            <p class="text-xs text-muted mt-1.5">Advisory, Startups, Real Estate, AI &amp; MogulX.</p>
+          </div>
+          <div class="tilt-card rounded-2xl bg-surface glass-border p-6">
+            <div class="font-mono text-xs text-champagne mb-2">02</div>
+            <div class="font-sans text-xl sm:text-2xl font-bold text-ivory">1-on-1 Founder Access</div>
+            <p class="text-xs text-muted mt-1.5">Direct strategy calls with zero gatekeepers.</p>
+          </div>
+          <div class="tilt-card rounded-2xl bg-surface glass-border p-6">
+            <div class="font-mono text-xs text-emeraldMint mb-2">03</div>
+            <div class="font-sans text-xl sm:text-2xl font-bold text-ivory">48-Hr Turnaround</div>
+            <p class="text-xs text-muted mt-1.5">Rapid pitch, portfolio &amp; GTM diagnostics.</p>
+          </div>
+          <div class="tilt-card rounded-2xl bg-surface glass-border p-6">
+            <div class="font-mono text-xs text-sapphire mb-2">04</div>
+            <div class="font-sans text-xl sm:text-2xl font-bold text-ivory">100% Execution-First</div>
+            <p class="text-xs text-muted mt-1.5">Deployable blueprints over generic theory.</p>
+          </div>
+        </div>
+
+        <!-- 3-Brand Architecture Preview -->
+        <div class="mb-16">
+          <div class="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-widest text-cyanGlow mb-1.5">BRAND ARCHITECTURE</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Three Distinct Pillars</h2>
+            </div>
+            <button onclick="trackAndNavigate('ecosystem', 'Home: View Full Ecosystem')" class="text-xs font-semibold text-cyanGlow hover:underline cursor-pointer">
+              Explore Ecosystem &rarr;
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div onclick="trackAndNavigate('ecosystem', 'Home Brand Card: Bharat Wealth')" class="tilt-card rounded-3xl bg-surface glass-border p-7 cursor-pointer flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-muted mb-5">Parent Enterprise</div>
+                <div data-logo="bw-card" class="h-14 mb-5 flex items-center"></div>
+                <p class="text-sm text-muted leading-relaxed">Corporate holding, governance, IP ownership, and institutional technology infrastructure.</p>
+              </div>
+              <div class="mt-6 text-xs font-medium text-cyanGlow">View Governance &rarr;</div>
+            </div>
+
+            <div onclick="trackAndNavigate('services', 'Home Brand Card: MarketMogul')" class="tilt-card rounded-3xl bg-surface glass-border border-sapphire/30 p-7 cursor-pointer flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-sapphire mb-5">Core Operating Engine</div>
+                <div data-logo="mm-card" class="h-14 mb-5 flex items-center"></div>
+                <p class="text-sm text-muted leading-relaxed">Financial intelligence, startup fundraising, B2B growth advisory, and AI wealth systems.</p>
+              </div>
+              <div class="mt-6 text-xs font-medium text-sapphire">Explore 9 Services &rarr;</div>
+            </div>
+
+            <div onclick="trackAndNavigate('ecosystem', 'Home Brand Card: MogulX')" class="tilt-card rounded-3xl bg-surface glass-border border-champagne/30 p-7 cursor-pointer flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-champagne mb-5">Invite-Only Network</div>
+                <div data-logo="mx-card" class="h-14 mb-5 flex items-center"></div>
+                <p class="text-sm text-muted leading-relaxed">Private deal flow, pre-vetted angel rounds, and inner-circle access for HNIs &amp; founders.</p>
+              </div>
+              <div class="mt-6 text-xs font-medium text-champagne">Request Invitation &rarr;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div onclick="trackAndNavigate('services', 'Home Quick Card: Services')" class="tilt-card rounded-2xl bg-surface/80 glass-border p-6 cursor-pointer flex items-center justify-between">
+            <div>
+              <div class="text-sm font-bold text-ivory">9 Specialized Services</div>
+              <div class="text-xs text-muted mt-1">Equities, Startups, B2B &amp; AI</div>
+            </div>
+            <span class="text-cyanGlow text-lg">&rarr;</span>
+          </div>
+          <div onclick="trackAndNavigate('founder', 'Home Quick Card: Founder')" class="tilt-card rounded-2xl bg-surface/80 glass-border p-6 cursor-pointer flex items-center justify-between">
+            <div>
+              <div class="text-sm font-bold text-ivory">Meet Somya Parsai</div>
+              <div class="text-xs text-muted mt-1">Founder Story, Vision &amp; Values</div>
+            </div>
+            <span class="text-champagne text-lg">&rarr;</span>
+          </div>
+          <div onclick="trackAndNavigate('markets', 'Home Quick Card: Markets & AI')" class="tilt-card rounded-2xl bg-surface/80 glass-border p-6 cursor-pointer flex items-center justify-between">
+            <div>
+              <div class="text-sm font-bold text-ivory">Markets &amp; Mogul AI</div>
+              <div class="text-xs text-muted mt-1">Live Indices &amp; AI Advisor</div>
+            </div>
+            <span class="text-emeraldMint text-lg">&rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: ECOSYSTEM ==================== -->
+    <section id="page-ecosystem" class="page-view">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="max-w-2xl mb-14">
+          <div class="font-mono text-xs uppercase tracking-widest text-cyanGlow mb-3">THE ECOSYSTEM</div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory mb-4">
+            Engineered to <span class="italic font-normal text-champagne">Compound.</span>
+          </h2>
+          <p class="text-muted text-base leading-relaxed">
+            Three clearly separated entities working in unison — institutional governance at the top, execution-first advisory in the market, and private capital access at the summit.
+          </p>
+        </div>
+
+        <!-- Parent & Core Brand Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+          <!-- Bharat Wealth Solutions Pvt Ltd -->
+          <div class="tilt-card rounded-3xl bg-surface glass-border p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-muted font-mono text-[10px] uppercase tracking-wider mb-6">Parent Company &amp; Governance</span>
+              <div data-logo="bw-card" class="h-16 mb-6 flex items-center"></div>
+              <p class="text-sm text-muted leading-relaxed mb-6">
+                Bharat Wealth Solutions Pvt Ltd serves as the corporate backbone — governing compliance, intellectual property, shared AI data infrastructure, and long-term institutional partnerships.
+              </p>
+              <ul class="space-y-2.5 text-xs text-muted">
+                <li class="flex items-center gap-2.5"><span class="text-cyanGlow">&#9679;</span> Corporate governance &amp; regulatory alignment</li>
+                <li class="flex items-center gap-2.5"><span class="text-cyanGlow">&#9679;</span> Proprietary AI &amp; financial intelligence stack</li>
+                <li class="flex items-center gap-2.5"><span class="text-cyanGlow">&#9679;</span> India-originated, globally scalable architecture</li>
+              </ul>
+            </div>
+            <button onclick="trackAndNavigate('founder', 'Ecosystem: Meet Leadership')" class="mt-8 w-full py-3 rounded-xl bg-obsidian hover:bg-white/5 glass-border text-xs font-semibold text-ivory transition cursor-pointer">
+              Meet Leadership &rarr;
+            </button>
+          </div>
+
+          <!-- MarketMogul -->
+          <div class="tilt-card rounded-3xl bg-surface glass-border border-sapphire/30 p-8 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-sapphire/15 text-cyanGlow font-mono text-[10px] uppercase tracking-wider mb-6">Advisory, Startup Connect &amp; AI</span>
+              <div data-logo="mm-card" class="h-16 mb-6 flex items-center"></div>
+              <p class="text-sm text-muted leading-relaxed mb-6">
+                Our flagship operating platform delivering stock market &amp; portfolio advisory, startup fundraising preparation, B2B growth consulting, real estate analysis, and Mogul AI.
+              </p>
+              <ul class="space-y-2.5 text-xs text-muted">
+                <li class="flex items-center gap-2.5"><span class="text-emeraldMint">&#9679;</span> 9 integrated wealth &amp; business verticals</li>
+                <li class="flex items-center gap-2.5"><span class="text-emeraldMint">&#9679;</span> Structured sprints, retainers &amp; advisory calls</li>
+                <li class="flex items-center gap-2.5"><span class="text-emeraldMint">&#9679;</span> Clear deliverables on every engagement</li>
+              </ul>
+            </div>
+            <button onclick="trackAndNavigate('services', 'Ecosystem: Explore Services')" class="mt-8 w-full py-3 rounded-xl bg-sapphire hover:bg-blue-500 text-xs font-semibold text-ivory transition cursor-pointer">
+              Explore All 9 Services &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- MogulX Invite-Only Showcase with Animated Orbital Rings -->
+        <div class="rounded-3xl bg-surface border border-champagne/25 p-8 sm:p-12 relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/10 border border-champagne/30 font-mono text-[10px] uppercase tracking-widest text-champagne mb-6">
+                Invite-Only &middot; Private Capital Network
+              </div>
+              <div data-logo="mx-showcase" class="h-14 mb-5 flex items-center"></div>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mb-6 max-w-xl">
+                The private inner circle where high-conviction founders, angel investors, and family offices access pre-vetted deal flow, private intelligence memos, and direct introductions before opportunities reach the wider market.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                <div class="p-4 rounded-2xl bg-obsidian/80 glass-border">
+                  <div class="text-xs font-semibold text-champagne mb-1">Private Deal Flow</div>
+                  <p class="text-[11px] text-muted">Curated angel rounds, pre-IPO &amp; real estate deals.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-obsidian/80 glass-border">
+                  <div class="text-xs font-semibold text-cyanGlow mb-1">Inner Circle</div>
+                  <p class="text-[11px] text-muted">Direct access to advisors, mentors &amp; co-investors.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-obsidian/80 glass-border">
+                  <div class="text-xs font-semibold text-ivory mb-1">Weekly Briefs</div>
+                  <p class="text-[11px] text-muted">AI-synthesized market theses &amp; sector signals.</p>
+                </div>
+              </div>
+              <button onclick="openMogulXModal()" class="px-7 py-3.5 rounded-2xl bg-champagne hover:bg-yellow-500 text-obsidian text-sm font-bold transition cursor-pointer">
+                Request MogulX Invitation &rarr;
+              </button>
+            </div>
+
+            <!-- Animated Gold & Blue Orbital Rings -->
+            <div class="lg:col-span-5 flex items-center justify-center">
+              <div class="relative w-64 h-64 sm:w-72 sm:h-72">
+                <div class="orbital-ring w-full h-full border border-champagne/25"></div>
+                <div class="orbital-ring reverse w-4/5 h-4/5 border border-cyanGlow/30"></div>
+                <div class="orbital-ring w-3/5 h-3/5 border border-champagne/40"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-obsidian border border-champagne/50 flex items-center justify-center shadow-2xl shadow-champagne/10">
+                  <span class="font-serif text-2xl font-bold text-champagne">MX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SERVICES (9 INTERACTIVE CARDS) ==================== -->
+    <section id="page-services" class="page-view">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="max-w-2xl mb-14">
+          <div class="font-mono text-xs uppercase tracking-widest text-sapphire mb-3">CAPITAL SYSTEMS</div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory mb-4">
+            The Full Stack of <span class="italic font-normal text-cyanGlow">Wealth.</span>
+          </h2>
+          <p class="text-muted text-base leading-relaxed">
+            Nine specialized verticals built around measurable deliverables. Click any card to view full scope and exactly what you walk away with.
+          </p>
+        </div>
+
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: HOW WE WORK ==================== -->
+    <section id="page-how-we-work" class="page-view">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="max-w-2xl mb-14">
+          <div class="font-mono text-xs uppercase tracking-widest text-emeraldMint mb-3">OPERATING DISCIPLINE</div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory mb-4">
+            How We Work &amp; <span class="italic font-normal text-cyanGlow">What To Bring.</span>
+          </h2>
+          <p class="text-muted text-base leading-relaxed">
+            A structured 4-step execution process designed for clarity, speed, and compounding outcomes — with zero ambiguity.
+          </p>
+        </div>
+
+        <!-- 4-Step Execution Process -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+          <div class="tilt-card rounded-3xl bg-surface glass-border p-6">
+            <div class="font-mono text-xs text-cyanGlow mb-3">STEP 01</div>
+            <h3 class="text-lg font-bold text-ivory mb-2">Discovery &amp; Audit</h3>
+            <p class="text-sm text-muted leading-relaxed">Deep-dive review of your current business, pitch deck, or portfolio to pinpoint immediate leverage.</p>
+          </div>
+          <div class="tilt-card rounded-3xl bg-surface glass-border p-6">
+            <div class="font-mono text-xs text-sapphire mb-3">STEP 02</div>
+            <h3 class="text-lg font-bold text-ivory mb-2">Custom Architecture</h3>
+            <p class="text-sm text-muted leading-relaxed">We engineer a tailored financial model, GTM playbook, or multi-asset allocation blueprint.</p>
+          </div>
+          <div class="tilt-card rounded-3xl bg-surface glass-border p-6">
+            <div class="font-mono text-xs text-champagne mb-3">STEP 03</div>
+            <h3 class="text-lg font-bold text-ivory mb-2">Execution &amp; Deployment</h3>
+            <p class="text-sm text-muted leading-relaxed">Hands-on rollout — investor outreach, outbound growth systems, or disciplined capital deployment.</p>
+          </div>
+          <div class="tilt-card rounded-3xl bg-surface glass-border p-6">
+            <div class="font-mono text-xs text-emeraldMint mb-3">STEP 04</div>
+            <h3 class="text-lg font-bold text-ivory mb-2">Compounding &amp; Review</h3>
+            <p class="text-sm text-muted leading-relaxed">Structured performance reviews, risk rebalancing, and continuous optimization as you scale.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Readiness Checklist -->
+        <div class="rounded-3xl bg-surface glass-border p-7 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-champagne mb-1">FIRST-CALL READINESS</div>
+              <h3 class="font-serif text-2xl font-bold text-ivory">What To Bring To Your First Call</h3>
+            </div>
+            <div class="inline-flex p-1 rounded-full bg-obsidian glass-border">
+              <button id="btn-check-founders" onclick="switchChecklist('founders')" class="px-4 py-2 rounded-full text-xs font-semibold bg-sapphire text-ivory transition cursor-pointer">For Founders &amp; SMEs</button>
+              <button id="btn-check-investors" onclick="switchChecklist('investors')" class="px-4 py-2 rounded-full text-xs font-medium text-muted hover:text-ivory transition cursor-pointer">For Investors &amp; HNIs</button>
+            </div>
+          </div>
+
+          <div id="list-founders" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-obsidian/70 glass-border flex items-start gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-emeraldMint/15 text-emeraldMint flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+              <div>
+                <div class="text-sm font-semibold text-ivory mb-1">Clear 90-Day Objective</div>
+                <p class="text-xs text-muted leading-relaxed">Define whether your top priority is raising capital, scaling B2B revenue, or fixing unit economics.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 glass-border flex items-start gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-emeraldMint/15 text-emeraldMint flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+              <div>
+                <div class="text-sm font-semibold text-ivory mb-1">Current Numbers &amp; Deck</div>
+                <p class="text-xs text-muted leading-relaxed">Honest traction metrics (MRR/ARR, burn, pricing) and your existing pitch deck if fundraising.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 glass-border flex items-start gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-emeraldMint/15 text-emeraldMint flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+              <div>
+                <div class="text-sm font-semibold text-ivory mb-1">Execution Bandwidth</div>
+                <p class="text-xs text-muted leading-relaxed">Commitment to implement weekly action items rather than letting strategy decks gather dust.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 glass-border flex items-start gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-emeraldMint/15 text-emeraldMint flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+              <div>
+                <div class="text-sm font-semibold text-ivory mb-1">Decision-Maker Presence</div>
+                <p class="text-xs text-muted leading-relaxed">Founder or core operator on the call so we can make crisp, immediate strategic decisions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="list-investors" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-obsidian/70 glass-border flex items-start gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-champagne/15 text-champagne flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+              <div>
+                <div class="text-sm font-semibold text-ivory mb-1">Capital Horizon &amp; Risk Comfort</div>
+                <p class="text-xs text-muted leading-relaxed">Clarity on liquidity timelines, drawdown tolerance, and target compounding horizon.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 glass-border flex items-start gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-champagne/15 text-champagne flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+              <div>
+                <div class="text-sm font-semibold text-ivory mb-1">Sector &amp; Ticket Mandate</div>
+                <p class="text-xs text-muted leading-relaxed">Preferred sectors (FinTech, AI, Real Estate, Equities) and typical deployment ticket size.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 glass-border flex items-start gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-champagne/15 text-champagne flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+              <div>
+                <div class="text-sm font-semibold text-ivory mb-1">Existing Portfolio Snapshot</div>
+                <p class="text-xs text-muted leading-relaxed">High-level breakdown of current holdings so we can identify overlap and concentration risk.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian/70 glass-border flex items-start gap-3.5">
+              <span class="w-6 h-6 rounded-full bg-champagne/15 text-champagne flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+              <div>
+                <div class="text-sm font-semibold text-ivory mb-1">Long-Term Discipline</div>
+                <p class="text-xs text-muted leading-relaxed">Focus on structured, risk-adjusted wealth creation over short-term market noise.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 glass-border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p class="text-sm text-muted">Ready to begin Step 01? Schedule your strategy call directly.</p>
+            <button onclick="openBookingTab('How We Work: Book Strategy Call')" class="px-6 py-3 rounded-2xl bg-sapphire hover:bg-blue-500 text-ivory text-sm font-semibold transition cursor-pointer">
+              Book Strategy Call &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: FOUNDER — SOMYA PARSAI ==================== -->
+    <section id="page-founder" class="page-view">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Editorial Portrait Card (Zero Upload Buttons Shown to Clients) -->
+          <div class="lg:col-span-5">
+            <div class="tilt-card rounded-3xl bg-surface p-2.5 border border-champagne/25 shadow-2xl">
+              <div class="relative rounded-[20px] overflow-hidden bg-obsidian aspect-[4/5] flex items-center justify-center">
+                <!-- Attempts to load local founder.jpg or Admin override; gracefully falls back to SP monogram -->
+                <img id="founderImg" src="founder.jpg" alt="Somya Parsai — Founder & CEO" class="w-full h-full object-cover" onerror="handleFounderImgError()" />
+                <div id="founderFallback" class="hidden flex-col items-center justify-center text-center p-8">
+                  <div class="w-28 h-28 rounded-full bg-surface border border-champagne/40 flex items-center justify-center mb-5 shadow-xl">
+                    <span class="font-serif text-4xl font-bold text-champagne tracking-wider">SP</span>
+                  </div>
+                  <div class="font-serif text-2xl font-bold text-ivory">Somya Parsai</div>
+                  <div class="font-mono text-[11px] uppercase tracking-widest text-champagne mt-1.5">Founder &amp; CEO</div>
+                </div>
+                <!-- Dark Editorial Vignette -->
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-0 p-6">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/80 border border-champagne/30 font-mono text-[10px] text-champagne mb-2">
+                    Founder &amp; CEO &middot; Bharat Wealth Solutions Pvt Ltd
+                  </div>
+                  <div class="font-serif text-2xl font-bold text-ivory">Somya Parsai</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Story, Signature Quote & Vision/Mission/Values -->
+          <div class="lg:col-span-7 space-y-7">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-widest text-champagne mb-3">FOUNDER &amp; LEADERSHIP</div>
+              <h1 class="font-serif text-4xl sm:text-5xl font-bold text-ivory leading-tight mb-5">
+                Somya <span class="italic font-normal text-champagne">Parsai</span>
+              </h1>
+              <p class="text-base text-muted leading-relaxed mb-4">
+                Built on a foundation of financial intelligence, hands-on B2B commercial execution, and disciplined market participation, <strong class="text-ivory font-semibold">Somya Parsai</strong> founded <strong class="text-ivory font-semibold">MarketMogul</strong> under <strong class="text-ivory font-semibold">Bharat Wealth Solutions Pvt Ltd</strong> to bridge the gap between institutional capital strategy and India’s next generation of founders and investors.
+              </p>
+              <p class="text-base text-muted leading-relaxed">
+                Rather than offering fragmented advice, MarketMogul operates as a unified, execution-first ecosystem — combining capital advisory, startup fundraising readiness, growth systems, and AI intelligence under one roof.
+              </p>
+            </div>
+
+            <!-- Signature Quote -->
+            <blockquote class="tilt-card rounded-3xl bg-surface glass-border border-l-2 border-l-champagne p-6 sm:p-7">
+              <p class="font-serif italic text-xl sm:text-2xl text-ivory leading-relaxed mb-3">
+                “The gap between where capital sits and where it should go is where MarketMogul operates. We exist to close that gap.”
+              </p>
+              <footer class="font-mono text-xs uppercase tracking-widest text-champagne">
+                — Somya Parsai, Founder &amp; CEO
+              </footer>
+            </blockquote>
+
+            <!-- 3 Cards: Vision, Mission, Core Values -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="tilt-card rounded-2xl bg-surface glass-border p-5">
+                <div class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow mb-2">VISION</div>
+                <h3 class="text-base font-bold text-ivory mb-1.5">Borderless Institution</h3>
+                <p class="text-xs text-muted leading-relaxed">Build the next-generation wealth and startup ecosystem originating from India and trusted globally.</p>
+              </div>
+              <div class="tilt-card rounded-2xl bg-surface glass-border p-5">
+                <div class="font-mono text-[10px] uppercase tracking-widest text-champagne mb-2">MISSION</div>
+                <h3 class="text-base font-bold text-ivory mb-1.5">Execution First</h3>
+                <p class="text-xs text-muted leading-relaxed">Replace theoretical consulting with deployable financial, fundraising, and B2B growth systems.</p>
+              </div>
+              <div class="tilt-card rounded-2xl bg-surface glass-border p-5">
+                <div class="font-mono text-[10px] uppercase tracking-widest text-emeraldMint mb-2">CORE VALUES</div>
+                <h3 class="text-base font-bold text-ivory mb-1.5">Precision &amp; Trust</h3>
+                <p class="text-xs text-muted leading-relaxed">Radical transparency, risk-first discipline, zero vanity metrics, and AI-amplified clarity.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: MARKETS & AI ==================== -->
+    <section id="page-markets" class="page-view">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-cyanGlow mb-2">INTELLIGENCE TERMINAL</div>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory">Markets &amp; <span class="italic font-normal text-champagne">Mogul AI</span></h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface glass-border font-mono text-xs text-emeraldMint">
+            <span class="w-2 h-2 rounded-full bg-emeraldMint animate-pulse"></span>
+            LIVE &middot; IST <span id="istClock">--:--:--</span>
+          </div>
+        </div>
+
+        <!-- 6 Live-Ticking Market KPIs -->
+        <div id="marketKpiGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- 7-Day NIFTY 50 Canvas Chart + Mogul AI Chatbot -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 tilt-card rounded-3xl bg-surface glass-border p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-muted">7-DAY TREND</div>
+                <h3 class="text-lg font-bold text-ivory">NIFTY 50 Index</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emeraldMint/10 text-emeraldMint font-mono text-xs">+1.22%</span>
+            </div>
+            <div class="w-full h-56 relative">
+              <canvas id="niftyChart" class="w-full h-full block"></canvas>
+            </div>
+            <p class="text-[11px] text-muted mt-4">
+              Indicative market feed for orientation and educational analysis. Updates automatically every 4 seconds.
+            </p>
+          </div>
+
+          <!-- Mogul AI Financial Advisor -->
+          <div class="lg:col-span-7 rounded-3xl bg-surface glass-border overflow-hidden flex flex-col">
+            <div class="px-6 py-4 glass-border-b flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-2xl bg-sapphire/15 border border-sapphire/30 flex items-center justify-center font-mono text-xs font-bold text-cyanGlow">AI</div>
+                <div>
+                  <h3 class="text-sm font-bold text-ivory">Mogul AI Financial Advisor</h3>
+                  <p class="text-xs text-muted">Indian &amp; Global Markets &middot; Startups &middot; Wealth Strategy</p>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-emeraldMint/10 text-emeraldMint">ONLINE</span>
+            </div>
+
+            <div id="chatMessages" class="p-6 h-72 overflow-y-auto space-y-4">
+              <div class="flex gap-3 max-w-[90%]">
+                <div class="w-7 h-7 rounded-full bg-obsidian glass-border flex items-center justify-center font-mono text-[10px] text-champagne shrink-0">AI</div>
+                <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-obsidian glass-border text-sm text-ivory/90 leading-relaxed">
+                  Welcome to <strong>Mogul AI</strong>. Ask me about Indian equities, portfolio allocation, startup fundraising readiness, or B2B growth strategy.
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="px-6 py-2.5 glass-border-t bg-obsidian/30 flex flex-wrap gap-2">
+              <button onclick="usePromptChip(this)" class="px-3 py-1 rounded-full bg-surface hover:bg-surfaceHover glass-border text-[11px] text-muted hover:text-ivory transition cursor-pointer">Portfolio for a 30-year-old?</button>
+              <button onclick="usePromptChip(this)" class="px-3 py-1 rounded-full bg-surface hover:bg-surfaceHover glass-border text-[11px] text-muted hover:text-ivory transition cursor-pointer">Seed pitch deck essentials?</button>
+              <button onclick="usePromptChip(this)" class="px-3 py-1 rounded-full bg-surface hover:bg-surfaceHover glass-border text-[11px] text-muted hover:text-ivory transition cursor-pointer">Real estate vs equities in India?</button>
+            </div>
+
+            <div class="p-4 glass-border-t bg-obsidian/60 flex gap-3">
+              <input id="chatInput" type="text" placeholder="Ask Mogul AI about markets, startups, or wealth..." class="flex-1 bg-surface glass-border rounded-xl px-4 py-3 text-sm text-ivory placeholder-muted focus:outline-none focus:border-sapphire" onkeypress="if(event.key==='Enter') sendAiMessage()" />
+              <button onclick="sendAiMessage()" class="px-5 py-3 rounded-xl bg-sapphire hover:bg-blue-500 text-ivory text-sm font-semibold transition cursor-pointer shrink-0">
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: APPLY & CONTACT (5-TAB PORTAL) ==================== -->
+    <section id="page-contact" class="page-view">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Info -->
+          <div class="lg:col-span-4 space-y-5">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-widest text-champagne mb-2">DIRECT ACCESS</div>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-3">Apply &amp; Contact</h2>
+              <p class="text-sm text-muted leading-relaxed">
+                Select the appropriate desk below. Every submission is routed directly to our advisory team at <strong class="text-ivory font-medium">marketmogul@gmail.com</strong>.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-surface glass-border">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">Official Desk</div>
+              <div class="text-sm font-medium text-ivory">marketmogul@gmail.com</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-surface glass-border">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">Parent Enterprise</div>
+              <div class="text-sm font-medium text-ivory">Bharat Wealth Solutions Pvt Ltd</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-surface glass-border">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted mb-1">Response SLA</div>
+              <div class="text-sm font-medium text-emeraldMint">Within 24 Business Hours</div>
+            </div>
+          </div>
+
+          <!-- Right 5-Tab Portal -->
+          <div class="lg:col-span-8 rounded-3xl bg-surface glass-border p-6 sm:p-8">
+            <div class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-obsidian glass-border mb-7">
+              <button data-ftab="contact" onclick="switchFormTab('contact')" class="ftab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-semibold bg-sapphire text-ivory transition cursor-pointer">Contact Inquiry</button>
+              <button data-ftab="startup" onclick="switchFormTab('startup')" class="ftab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-medium text-muted hover:text-ivory transition cursor-pointer">Startup Fundraising</button>
+              <button data-ftab="investor" onclick="switchFormTab('investor')" class="ftab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-medium text-muted hover:text-ivory transition cursor-pointer">Investor Network</button>
+              <button data-ftab="booking" onclick="switchFormTab('booking')" class="ftab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-medium text-muted hover:text-ivory transition cursor-pointer">Advisory Booking</button>
+              <button data-ftab="newsletter" onclick="switchFormTab('newsletter')" class="ftab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-medium text-muted hover:text-ivory transition cursor-pointer">Newsletter</button>
+            </div>
+
+            <!-- TAB 1: Contact Inquiry -->
+            <form id="fpanel-contact" class="fpanel space-y-4" onsubmit="handleFormSubmit(event, 'Contact Inquiry')">
+              <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Full Name *</label>
+                  <input type="text" name="name" required placeholder="e.g. Rohan Mehta" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Email Address *</label>
+                  <input type="email" name="email" required placeholder="you@company.com" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Phone Number *</label>
+                  <input type="tel" name="phone" required placeholder="+91 98XXX XXXXX" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Service of Interest</label>
+                  <select id="contactServiceSelect" name="service" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire">
+                    <option>Stock Market Advisory</option>
+                    <option>Portfolio Management</option>
+                    <option>Mutual Fund Advisory</option>
+                    <option>Startup Funding</option>
+                    <option>Angel Investor Network</option>
+                    <option>Business Consultancy</option>
+                    <option>Marketing Consultancy</option>
+                    <option>Real Estate Advisory</option>
+                    <option>AI Financial Intelligence</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1.5">Message *</label>
+                <textarea name="message" rows="3" required placeholder="Tell us what you are building, investing in, or looking to solve..." class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-sapphire hover:bg-blue-500 text-ivory text-sm font-semibold transition cursor-pointer">Send Inquiry &rarr;</button>
+            </form>
+
+            <!-- TAB 2: Startup Fundraising -->
+            <form id="fpanel-startup" class="fpanel hidden space-y-4" onsubmit="handleFormSubmit(event, 'Startup Fundraising')">
+              <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Startup Name *</label>
+                  <input type="text" name="startupName" required placeholder="e.g. FinFlow Labs" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Founder Name *</label>
+                  <input type="text" name="name" required placeholder="Full Name" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Email *</label>
+                  <input type="email" name="email" required placeholder="founder@startup.com" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Phone *</label>
+                  <input type="tel" name="phone" required placeholder="+91 98XXX XXXXX" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Sector &amp; Funding Ask *</label>
+                  <input type="text" name="service" required placeholder="e.g. FinTech · ₹1.5 Cr Seed" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Pitch Deck (PDF / PPT)</label>
+                  <input type="file" name="pitchDeck" accept=".pdf,.ppt,.pptx" class="w-full bg-obsidian glass-border rounded-xl px-3 py-2.5 text-xs text-muted file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-sapphire/20 file:text-cyanGlow cursor-pointer" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1.5">Traction &amp; Website *</label>
+                <textarea name="message" rows="3" required placeholder="Share MRR/ARR, user traction, and website URL..." class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-sapphire hover:bg-blue-500 text-ivory text-sm font-semibold transition cursor-pointer">Submit Startup Application &rarr;</button>
+            </form>
+
+            <!-- TAB 3: Investor Network -->
+            <form id="fpanel-investor" class="fpanel hidden space-y-4" onsubmit="handleFormSubmit(event, 'Investor Network')">
+              <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Investor / Family Office Name *</label>
+                  <input type="text" name="name" required placeholder="Full Name or Entity" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne" />
+                </div>
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Email *</label>
+                  <input type="email" name="email" required placeholder="investor@domain.com" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Phone *</label>
+                  <input type="tel" name="phone" required placeholder="+91 98XXX XXXXX" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne" />
+                </div>
+                <div>
+                  <label class="block text-xs text-muted mb-1.5">Investment Range *</label>
+                  <select name="service" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne">
+                    <option>₹10L – ₹50L (Angel)</option>
+                    <option>₹50L – ₹2Cr (Super Angel / HNI)</option>
+                    <option>₹2Cr+ (Family Office / VC)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1.5">Preferred Sectors &amp; Notes *</label>
+                <textarea name="message" rows="3" required placeholder="Preferred sectors, stage focus, or MogulX interest..." class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-champagne hover:bg-yellow-500 text-obsidian text-sm font-bold transition cursor-pointer">Apply for Investor Network &rarr;</button>
+            </form>
+
+            <!-- TAB 4: Advisory Booking (3 Tiers + What You Walk Away With) -->
+            <div id="fpanel-booking" class="fpanel hidden space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-obsidian glass-border flex flex-col justify-between">
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-widest text-cyanGlow mb-1">Starter</div>
+                    <div class="text-base font-bold text-ivory">Strategy Call</div>
+                    <div class="font-serif text-2xl font-bold text-ivory mt-2">₹2,999</div>
+                    <div class="text-[11px] text-muted mb-3">45 min &middot; One-time</div>
+                    <div class="p-3 rounded-xl bg-surface glass-border text-[11px] text-muted space-y-1.5 mb-4">
+                      <div class="font-mono text-[9px] uppercase text-cyanGlow">What You Walk Away With</div>
+                      <div>&#10003; 1-Page Action Plan PDF</div>
+                      <div>&#10003; Core Bottleneck Diagnosis</div>
+                      <div>&#10003; Email Follow-Up Summary</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="selectBookingTier('Starter Strategy Call (₹2,999)')" class="w-full py-2.5 rounded-xl bg-surface hover:bg-surfaceHover glass-border text-xs font-semibold text-ivory cursor-pointer">Select Starter</button>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-obsidian border border-champagne/40 flex flex-col justify-between">
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-widest text-champagne mb-1">Growth &middot; Popular</div>
+                    <div class="text-base font-bold text-ivory">Deep Dive Advisory</div>
+                    <div class="font-serif text-2xl font-bold text-champagne mt-2">₹9,999</div>
+                    <div class="text-[11px] text-muted mb-3">90 min + 2 Follow-ups</div>
+                    <div class="p-3 rounded-xl bg-surface glass-border text-[11px] text-muted space-y-1.5 mb-4">
+                      <div class="font-mono text-[9px] uppercase text-champagne">What You Walk Away With</div>
+                      <div>&#10003; Full Business / Portfolio Audit</div>
+                      <div>&#10003; 30-Day Execution Roadmap</div>
+                      <div>&#10003; Investor Deck Review</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="selectBookingTier('Growth Deep Dive (₹9,999)')" class="w-full py-2.5 rounded-xl bg-champagne hover:bg-yellow-500 text-xs font-bold text-obsidian cursor-pointer">Select Growth</button>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-obsidian glass-border flex flex-col justify-between">
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-widest text-sapphire mb-1">Elite</div>
+                    <div class="text-base font-bold text-ivory">Retainer Advisory</div>
+                    <div class="font-serif text-2xl font-bold text-ivory mt-2">₹24,999<span class="text-xs font-sans text-muted">/mo</span></div>
+                    <div class="text-[11px] text-muted mb-3">Ongoing &middot; MogulX Access</div>
+                    <div class="p-3 rounded-xl bg-surface glass-border text-[11px] text-muted space-y-1.5 mb-4">
+                      <div class="font-mono text-[9px] uppercase text-sapphire">What You Walk Away With</div>
+                      <div>&#10003; 4 Advisory Calls / Month</div>
+                      <div>&#10003; Priority Deal Flow &amp; MogulX</div>
+                      <div>&#10003; Direct WhatsApp Advisory</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="selectBookingTier('Elite Retainer (₹24,999/mo)')" class="w-full py-2.5 rounded-xl bg-sapphire hover:bg-blue-500 text-xs font-semibold text-ivory cursor-pointer">Select Elite</button>
+                </div>
+              </div>
+
+              <form onsubmit="handleFormSubmit(event, 'Advisory Booking')" class="space-y-4 pt-4 glass-border-t">
+                <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input type="text" name="name" required placeholder="Your Full Name *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                  <input type="email" name="email" required placeholder="Email Address *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input type="tel" name="phone" required placeholder="Phone Number *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                  <select id="bookingTierSelect" name="service" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire">
+                    <option>Starter Strategy Call (₹2,999)</option>
+                    <option>Growth Deep Dive (₹9,999)</option>
+                    <option>Elite Retainer (₹24,999/mo)</option>
+                  </select>
+                </div>
+                <textarea name="message" rows="2" required placeholder="Preferred IST date/time and brief agenda... *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire"></textarea>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-sapphire hover:bg-blue-500 text-ivory text-sm font-semibold transition cursor-pointer">Confirm Advisory Booking &rarr;</button>
+              </form>
+            </div>
+
+            <!-- TAB 5: Newsletter -->
+            <form id="fpanel-newsletter" class="fpanel hidden space-y-4" onsubmit="handleFormSubmit(event, 'Newsletter')">
+              <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+              <p class="text-sm text-muted">Receive concise weekly market theses, startup fundraising frameworks, and Bharat Wealth Solutions updates.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input type="text" name="name" required placeholder="Your Name *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+                <input type="email" name="email" required placeholder="Email Address *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-sapphire" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-emeraldMint hover:bg-emerald-500 text-obsidian text-sm font-bold transition cursor-pointer">Subscribe to Newsletter &rarr;</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FULL-WIDTH BOTTOM BRAND SHOWCASE + FOOTER ==================== -->
+  <footer class="relative z-10 glass-border-t bg-obsidian">
+    <!-- Full-Width MarketMogul Bottom Showcase -->
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 flex flex-col items-center justify-center text-center glass-border-b">
+      <div data-logo="mm-footer" class="w-full max-w-md h-32 sm:h-40 flex items-center justify-center mb-6 opacity-90 hover:opacity-100 transition"></div>
+      <div class="flex flex-col items-center gap-3">
+        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">A Bharat Wealth Solutions Pvt Ltd Enterprise</span>
+        <div data-logo="bw-footer" class="h-10 flex items-center justify-center"></div>
+      </div>
+    </div>
+
+    <!-- Clean Footer Bar (Triple-Click Copyright opens Hidden Admin Drawer) -->
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div id="secretCopyrightTrigger" class="select-none">
+        &copy; 2026 Bharat Wealth Solutions Pvt Ltd &middot; MarketMogul &amp; MogulX. All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <button onclick="navigateTo('home', 'Footer: Home')" class="hover:text-ivory transition cursor-pointer">Home</button>
+        <button onclick="navigateTo('ecosystem', 'Footer: Ecosystem')" class="hover:text-ivory transition cursor-pointer">Ecosystem</button>
+        <button onclick="navigateTo('services', 'Footer: Services')" class="hover:text-ivory transition cursor-pointer">Services</button>
+        <button onclick="navigateTo('founder', 'Footer: Founder')" class="hover:text-ivory transition cursor-pointer">Founder</button>
+        <button onclick="navigateTo('contact', 'Footer: Contact')" class="hover:text-ivory transition cursor-pointer">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SERVICE DETAILS MODAL ==================== -->
+  <div id="serviceModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('serviceModal')">
+    <div class="bg-surface glass-border rounded-3xl max-w-lg w-full p-7 sm:p-8 relative shadow-2xl">
+      <button onclick="closeModal('serviceModal')" class="absolute top-5 right-5 text-muted hover:text-ivory text-xl cursor-pointer" aria-label="Close">&times;</button>
+      <div id="smTag" class="font-mono text-xs uppercase tracking-widest text-cyanGlow mb-2"></div>
+      <h3 id="smTitle" class="font-serif text-2xl font-bold text-ivory mb-3"></h3>
+      <p id="smDesc" class="text-sm text-muted leading-relaxed mb-5"></p>
+      <div class="p-4 rounded-2xl bg-obsidian glass-border mb-6">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-champagne mb-2.5">What You Walk Away With</div>
+        <ul id="smDeliverables" class="space-y-2 text-xs text-ivory/90"></ul>
+      </div>
+      <button id="smCta" class="w-full py-3.5 rounded-xl bg-sapphire hover:bg-blue-500 text-ivory text-sm font-semibold transition cursor-pointer">
+        Apply / Book This Service &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MOGULX INVITATION MODAL ==================== -->
+  <div id="mogulxModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('mogulxModal')">
+    <div class="bg-surface border border-champagne/30 rounded-3xl max-w-md w-full p-7 sm:p-8 relative shadow-2xl">
+      <button onclick="closeModal('mogulxModal')" class="absolute top-5 right-5 text-muted hover:text-ivory text-xl cursor-pointer" aria-label="Close">&times;</button>
+      <div data-logo="mx-modal" class="h-10 mb-4 flex items-center"></div>
+      <h3 class="font-serif text-2xl font-bold text-champagne mb-2">Request Invitation</h3>
+      <p class="text-xs text-muted leading-relaxed mb-5">MogulX is strictly invite-only. Submit your credentials for private review.</p>
+      <form onsubmit="handleFormSubmit(event, 'MogulX Invitation'); closeModal('mogulxModal');" class="space-y-3.5">
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+        <input type="text" name="name" required placeholder="Full Name *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne" />
+        <input type="email" name="email" required placeholder="Email Address *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne" />
+        <input type="tel" name="phone" required placeholder="Phone Number *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne" />
+        <input type="text" name="service" required placeholder="Role (Founder, Angel, HNI, VC) *" class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne" />
+        <textarea name="message" rows="2" required placeholder="Brief background or referral..." class="w-full bg-obsidian glass-border rounded-xl px-4 py-3 text-sm text-ivory focus:outline-none focus:border-champagne"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-champagne hover:bg-yellow-500 text-obsidian text-sm font-bold transition cursor-pointer">Submit Private Request &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== HIDDEN ADMIN & GOOGLE SHEETS SYNC DRAWER ==================== -->
+  <!-- Triggered ONLY via Ctrl + Shift + A OR triple-clicking the footer copyright text -->
+  <div id="adminDrawer" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('adminDrawer')">
+    <div class="bg-surface glass-border rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-5 glass-border-b flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-ivory">Admin Console &amp; Google Sheets Sync</h3>
+          <p class="text-xs text-muted mt-0.5">Hidden Founder Panel (Ctrl + Shift + A) &middot; Target: marketmogul@gmail.com</p>
+        </div>
+        <button onclick="closeModal('adminDrawer')" class="text-muted hover:text-ivory text-xl cursor-pointer">&times;</button>
+      </div>
+
+      <div class="px-6 pt-3 glass-border-b flex flex-wrap gap-6 text-xs font-medium">
+        <button data-atab="leads" onclick="switchAdminTab('leads')" class="atab-btn pb-3 border-b-2 border-sapphire text-ivory cursor-pointer">Leads Table</button>
+        <button data-atab="visitors" onclick="switchAdminTab('visitors')" class="atab-btn pb-3 border-b-2 border-transparent text-muted hover:text-ivory cursor-pointer">Visitor Activity</button>
+        <button data-atab="sheets" onclick="switchAdminTab('sheets')" class="atab-btn pb-3 border-b-2 border-transparent text-muted hover:text-ivory cursor-pointer">Google Sheets Sync</button>
+        <button data-atab="assets" onclick="switchAdminTab('assets')" class="atab-btn pb-3 border-b-2 border-transparent text-muted hover:text-ivory cursor-pointer">Brand Assets Override</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1">
+        <!-- Admin Tab 1: Leads -->
+        <div id="apanel-leads" class="apanel">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="text-xs text-muted">Total Logged Leads: <strong id="adminLeadCount" class="text-ivory">0</strong></div>
+            <div class="flex gap-2">
+              <button onclick="exportCsv('leads')" class="px-3.5 py-2 rounded-xl bg-sapphire hover:bg-blue-500 text-ivory text-xs font-semibold cursor-pointer">Export Leads CSV</button>
+              <button onclick="clearLogs()" class="px-3.5 py-2 rounded-xl bg-obsidian glass-border text-muted hover:text-ivory text-xs cursor-pointer">Clear Logs</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-2xl glass-border">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-obsidian text-muted font-mono uppercase text-[10px]">
+                <tr>
+                  <th class="px-4 py-3">Date</th>
+                  <th class="px-4 py-3">Category</th>
+                  <th class="px-4 py-3">Name</th>
+                  <th class="px-4 py-3">Email / Phone</th>
+                  <th class="px-4 py-3">Details</th>
+                </tr>
+              </thead>
+              <tbody id="adminLeadsBody" class="divide-y divide-white/5 text-ivory/90"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Visitor Activity -->
+        <div id="apanel-visitors" class="apanel hidden">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-xs text-muted">Automatic log of website opens, page navigation, and CTA clicks.</p>
+            <button onclick="exportCsv('visitors')" class="px-3.5 py-2 rounded-xl bg-obsidian glass-border text-ivory text-xs hover:bg-white/5 cursor-pointer">Export Activity CSV</button>
+          </div>
+          <div class="overflow-x-auto rounded-2xl glass-border">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-obsidian text-muted font-mono uppercase text-[10px]">
+                <tr>
+                  <th class="px-4 py-3">Time</th>
+                  <th class="px-4 py-3">Visitor ID</th>
+                  <th class="px-4 py-3">Event</th>
+                  <th class="px-4 py-3">Source / Page</th>
+                  <th class="px-4 py-3">Device</th>
+                </tr>
+              </thead>
+              <tbody id="adminVisitorsBody" class="divide-y divide-white/5 text-ivory/90"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Google Sheets Sync -->
+        <div id="apanel-sheets" class="apanel hidden space-y-5">
+          <div class="p-5 rounded-2xl bg-obsidian glass-border">
+            <label class="block text-xs font-semibold text-ivory mb-1">Google Apps Script Web App URL</label>
+            <p class="text-xs text-muted mb-3">Paste your deployed Apps Script URL to auto-sync every lead &amp; visitor event.</p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="webhookUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 bg-surface glass-border rounded-xl px-4 py-2.5 text-xs text-ivory focus:outline-none focus:border-sapphire" />
+              <button onclick="saveWebhookUrl()" class="px-5 py-2.5 rounded-xl bg-sapphire hover:bg-blue-500 text-ivory text-xs font-semibold cursor-pointer">Save URL</button>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-obsidian glass-border">
+            <div class="flex items-center justify-between mb-3">
+              <div class="text-xs font-semibold text-ivory">Copy-Ready Google Apps Script (doPost)</div>
+              <button onclick="copyAppsScript()" class="px-3.5 py-2 rounded-xl bg-surface hover:bg-surfaceHover glass-border text-xs text-ivory cursor-pointer">Copy Script</button>
+            </div>
+            <textarea id="appsScriptTextarea" readonly rows="9" class="w-full bg-surface glass-border rounded-xl p-3.5 text-[11px] font-mono text-muted focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Admin Tab 4: Brand Assets Override -->
+        <div id="apanel-assets" class="apanel hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-obsidian glass-border">
+              <div class="text-xs font-semibold text-ivory mb-1">MarketMogul Logo</div>
+              <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'mm')" class="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sapphire/20 file:text-cyanGlow cursor-pointer" />
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian glass-border">
+              <div class="text-xs font-semibold text-ivory mb-1">MogulX Logo</div>
+              <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'mx')" class="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-champagne/20 file:text-champagne cursor-pointer" />
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian glass-border">
+              <div class="text-xs font-semibold text-ivory mb-1">Bharat Wealth Logo</div>
+              <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'bw')" class="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sapphire/20 file:text-cyanGlow cursor-pointer" />
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian glass-border">
+              <div class="text-xs font-semibold text-ivory mb-1">Somya Parsai Founder Photo</div>
+              <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'founder')" class="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sapphire/20 file:text-cyanGlow cursor-pointer" />
+            </div>
+          </div>
+          <button onclick="resetAllAssets()" class="px-4 py-2 rounded-xl bg-obsidian glass-border text-xs text-muted hover:text-ivory cursor-pointer">Reset All Assets to Default</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-surface border border-sapphire/50 text-ivory text-xs font-medium shadow-2xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300"></div>
+
+  <!-- ==================== APPLICATION ENGINE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. EXACT INLINE SVG LOGOS FOR ALL 3 BRANDS + IMAGE OVERRIDE SUPPORT
+    // =========================================================================
+    const BRAND_SVGS = {
+      // 1. MarketMogul: Tall stylized white "MM" (right M slightly elevated) + MARKETMOGUL.CO
+      mmFull: `
+        <svg viewBox="0 0 240 120" class="h-full w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 82V26L68 62L100 26V82" stroke="#F5F7FA" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M126 38L154 68L184 18V82" stroke="#F5F7FA" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <text x="120" y="106" text-anchor="middle" fill="#F5F7FA" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" letter-spacing="5.5">MARKETMOGUL.CO</text>
+        </svg>`,
+      mmNav: `
+        <svg viewBox="0 0 185 46" class="h-9 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 34V10L20 26L34 10V34" stroke="#F5F7FA" stroke-width="2.8" stroke-linecap="square"/>
+          <path d="M44 16L56 29L69 7V34" stroke="#F5F7FA" stroke-width="2.8" stroke-linecap="square"/>
+          <text x="82" y="21" fill="#F5F7FA" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="1.6">MARKETMOGUL</text>
+          <text x="82" y="33" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="2">MARKETMOGUL.CO</text>
+        </svg>`,
+
+      // 2. MogulX: Bold geometric white "MOGUL" + electric cyan-blue gradient "X"
+      mxFull: `
+        <svg viewBox="0 0 220 52" class="h-full w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mxCyanGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00B8FF"/>
+              <stop offset="100%" stop-color="#0066FF"/>
+            </linearGradient>
+          </defs>
+          <text x="4" y="38" fill="#F5F7FA" font-family="Plus Jakarta Sans, sans-serif" font-size="36" font-weight="800" letter-spacing="3">MOGUL</text>
+          <text x="166" y="38" fill="url(#mxCyanGrad)" font-family="Plus Jakarta Sans, sans-serif" font-size="38" font-weight="800">X</text>
+        </svg>`,
+
+      // 3. Bharat Wealth Solutions Pvt Ltd: White bold top + wide-tracked subtitle + glowing cyan light beam
+      bwFull: `
+        <svg viewBox="0 0 320 68" class="h-full w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bwBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00D4FF" stop-opacity="0"/>
+              <stop offset="25%" stop-color="#00D4FF" stop-opacity="0.7"/>
+              <stop offset="50%" stop-color="#7DF0FF" stop-opacity="1"/>
+              <stop offset="75%" stop-color="#00D4FF" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <text x="160" y="28" text-anchor="middle" fill="#F5F7FA" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800" letter-spacing="2.2">BHARAT WEALTH</text>
+          <text x="160" y="48" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="500" letter-spacing="5.2">SOLUTIONS PVT LTD</text>
+          <rect x="16" y="57" width="288" height="2.5" rx="1.25" fill="url(#bwBeam)"/>
+        </svg>`
+    };
+
+    const ASSET_KEYS = {
+      mm: 'mm_override_mm',
+      mx: 'mm_override_mx',
+      bw: 'mm_override_bw',
+      founder: 'mm_override_founder'
+    };
+
+    function renderLogosAndAssets() {
+      const mmImg = localStorage.getItem(ASSET_KEYS.mm);
+      const mxImg = localStorage.getItem(ASSET_KEYS.mx);
+      const bwImg = localStorage.getItem(ASSET_KEYS.bw);
+      const founderOverride = localStorage.getItem(ASSET_KEYS.founder);
+
+      document.querySelectorAll('[data-logo="mm-preloader"]').forEach(el => {
+        el.innerHTML = mmImg ? `<img src="${mmImg}" alt="MarketMogul" class="h-full w-auto logo-blend"/>` : BRAND_SVGS.mmFull;
+      });
+      document.querySelectorAll('[data-logo="mm-nav"]').forEach(el => {
+        el.innerHTML = mmImg ? `<img src="${mmImg}" alt="MarketMogul" class="h-9 w-auto logo-blend"/>` : BRAND_SVGS.mmNav;
+      });
+      document.querySelectorAll('[data-logo="mm-card"]').forEach(el => {
+        el.innerHTML = mmImg ? `<img src="${mmImg}" alt="MarketMogul" class="h-14 w-auto logo-blend"/>` : BRAND_SVGS.mmFull;
+      });
+      document.querySelectorAll('[data-logo="mm-footer"]').forEach(el => {
+        el.innerHTML = mmImg ? `<img src="${mmImg}" alt="MarketMogul" class="h-full w-auto logo-blend"/>` : BRAND_SVGS.mmFull;
+      });
+
+      document.querySelectorAll('[data-logo="mx-card"], [data-logo="mx-showcase"], [data-logo="mx-modal"]').forEach(el => {
+        el.innerHTML = mxImg ? `<img src="${mxImg}" alt="MogulX" class="h-full w-auto logo-blend"/>` : BRAND_SVGS.mxFull;
+      });
+
+      document.querySelectorAll('[data-logo="bw-card"], [data-logo="bw-footer"]').forEach(el => {
+        el.innerHTML = bwImg ? `<img src="${bwImg}" alt="Bharat Wealth Solutions Pvt Ltd" class="h-full w-auto logo-blend"/>` : BRAND_SVGS.bwFull;
+      });
+
+      // Founder photo override
+      const fImg = document.getElementById('founderImg');
+      const fFallback = document.getElementById('founderFallback');
+      if (founderOverride && fImg && fFallback) {
+        fImg.src = founderOverride;
+        fImg.classList.remove('hidden');
+        fFallback.classList.add('hidden');
+        fFallback.classList.remove('flex');
+      }
+    }
+
+    function handleFounderImgError() {
+      const fImg = document.getElementById('founderImg');
+      const fFallback = document.getElementById('founderFallback');
+      if (fImg) fImg.classList.add('hidden');
+      if (fFallback) {
+        fFallback.classList.remove('hidden');
+        fFallback.classList.add('flex');
+      }
+    }
+
+    function uploadBrandAsset(e, key) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(ASSET_KEYS[key], reader.result);
+          renderLogosAndAssets();
+          showToast('Brand asset updated live!');
+        } catch {
+          showToast('Image too large for local storage (keep under 2MB).');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAllAssets() {
+      Object.values(ASSET_KEYS).forEach(k => localStorage.removeItem(k));
+      renderLogosAndAssets();
+      showToast('All brand assets reset to default.');
+    }
+
+    // =========================================================================
+    // 2. PRELOADER (1.4s)
+    // =========================================================================
+    function runPreloader() {
+      const fill = document.getElementById('preloaderFill');
+      const txt = document.getElementById('preloaderText');
+      const pre = document.getElementById('preloader');
+      setTimeout(() => { fill.style.width = '45%'; }, 150);
+      setTimeout(() => { fill.style.width = '85%'; txt.textContent = 'BHARAT WEALTH SOLUTIONS'; }, 650);
+      setTimeout(() => { fill.style.width = '100%'; txt.textContent = 'WELCOME'; }, 1100);
+      setTimeout(() => { pre.classList.add('done'); }, 1400);
+    }
+
+    // =========================================================================
+    // 3. 3D MAGNETIC TILT PHYSICS (AUTO-DISABLED ON TOUCH DEVICES)
+    // =========================================================================
+    function initTiltPhysics() {
+      const isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+      if (isTouch) return;
+
+      document.addEventListener('mousemove', e => {
+        const card = e.target.closest('.tilt-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y - rect.height / 2) / (rect.height / 2)) * -4.2;
+        const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4.2;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+      });
+
+      document.addEventListener('mouseout', e => {
+        const card = e.target.closest('.tilt-card');
+        if (card && !card.contains(e.relatedTarget)) {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. MULTI-PAGE SPA NAVIGATION
+    // =========================================================================
+    let currentPage = 'home';
+    function navigateTo(pageId, source = '') {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`page-${pageId}`)?.classList.add('active');
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === pageId;
+        btn.className = active
+          ? 'nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-sapphire text-ivory'
+          : 'nav-pill px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer text-muted hover:text-ivory';
+      });
+
+      document.getElementById('mobileDrawer').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pageId === 'markets') setTimeout(drawNiftyChart, 80);
+
+      if (currentPage !== pageId) {
+        currentPage = pageId;
+        logEvent('Page View', `Page: ${pageId}` + (source ? ` (${source})` : ''));
+      }
+    }
+
+    function trackAndNavigate(pageId, label) {
+      logEvent('CTA Click', label);
+      navigateTo(pageId, label);
+    }
+
+    function openBookingTab(label) {
+      logEvent('CTA Click', label);
+      switchFormTab('booking');
+      navigateTo('contact', label);
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById('mobileDrawer').classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 5. 9 SERVICES + DETAILS MODAL
+    // =========================================================================
+    const SERVICES = [
+      { id: 'stock', num: '01', title: 'Stock Market Advisory', desc: 'Swing and positional trade setups with disciplined entry/exit frameworks and strict risk sizing.', walkAway: ['Weekly high-conviction watchlist', 'Clear entry, target & stop-loss levels', 'Sector rotation & macro brief'] },
+      { id: 'portfolio', num: '02', title: 'Portfolio Management', desc: 'Bespoke multi-asset allocation across equities, debt, gold, and alternatives aligned to your horizon.', walkAway: ['Custom asset allocation blueprint', 'Concentration & overlap audit', 'Quarterly rebalancing framework'] },
+      { id: 'mutual', num: '03', title: 'Mutual Fund Advisory', desc: 'Curated fund selection beyond star ratings — focusing on style consistency, overlap, and SIP compounding.', walkAway: ['Goal-mapped SIP architecture', 'Expense ratio & overlap optimization', 'Annual fund health review'] },
+      { id: 'startup', num: '04', title: 'Startup Funding', desc: 'End-to-end fundraising readiness: narrative, financial model, valuation logic, and investor targeting.', walkAway: ['Institutional 12-slide pitch deck', '3-year financial model & unit economics', 'Curated investor outreach list'] },
+      { id: 'angel', num: '05', title: 'Angel Investor Network', desc: 'Pre-screened early-stage deal flow for angel investors and HNIs seeking asymmetric upside.', walkAway: ['Vetted startup investment memos', 'Co-investor syndicate introductions', 'Structured due diligence checklists'] },
+      { id: 'bizcon', num: '06', title: 'Business Consultancy', desc: 'Revenue model optimization, GTM systems, and operational scale playbooks for SMEs and founders.', walkAway: ['360° commercial bottleneck audit', 'Pricing & margin expansion plan', '30-60-90 day execution roadmap'] },
+      { id: 'marketing', num: '07', title: 'Marketing Consultancy', desc: 'Brand architecture, B2B outbound systems, and performance funnels engineered for measurable ROI.', walkAway: ['Brand positioning & messaging guide', 'LinkedIn & outbound lead playbook', 'Conversion funnel & KPI tracker'] },
+      { id: 'realestate', num: '08', title: 'Real Estate Advisory', desc: 'Investment-grade property analysis, rental yield modeling, and vetted developer introductions.', walkAway: ['Yield vs. appreciation ROI model', 'Micro-market due diligence brief', 'Direct developer introductions'] },
+      { id: 'ai', num: '09', title: 'AI Financial Intelligence', desc: 'AI-powered research workflows, market sentiment synthesis, and automated executive reporting.', walkAway: ['Custom AI research & memo pipeline', 'Automated CRM & Sheets telemetry', 'Real-time Mogul AI access'] }
+    ];
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = SERVICES.map(s => `
+        <div onclick="openServiceModal('${s.id}')" class="tilt-card rounded-3xl bg-surface glass-border p-7 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="font-mono text-xs text-cyanGlow mb-3">${s.num}</div>
+            <h3 class="font-serif text-xl font-bold text-ivory mb-2.5 group-hover:text-cyanGlow transition">${s.title}</h3>
+            <p class="text-sm text-muted leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="mt-6 text-xs font-semibold text-ivory/80 group-hover:text-ivory flex items-center gap-1.5">
+            Inspect Deliverables <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openServiceModal(id) {
+      const s = SERVICES.find(x => x.id === id);
+      if (!s) return;
+      logEvent('CTA Click', `Service Modal: ${s.title}`);
+      document.getElementById('smTag').textContent = `VERTICAL ${s.num}`;
+      document.getElementById('smTitle').textContent = s.title;
+      document.getElementById('smDesc').textContent = s.desc;
+      document.getElementById('smDeliverables').innerHTML = s.walkAway.map(d => `<li class="flex items-start gap-2"><span class="text-emeraldMint">&#10003;</span><span>${d}</span></li>`).join('');
+      document.getElementById('smCta').onclick = () => {
+        closeModal('serviceModal');
+        const sel = document.getElementById('contactServiceSelect');
+        if (sel) sel.value = s.title;
+        switchFormTab('contact');
+        trackAndNavigate('contact', `Apply Service: ${s.title}`);
+      };
+      openModal('serviceModal');
+    }
+
+    // =========================================================================
+    // 6. HOW WE WORK CHECKLIST TOGGLE
+    // =========================================================================
+    function switchChecklist(mode) {
+      const bf = document.getElementById('btn-check-founders');
+      const bi = document.getElementById('btn-check-investors');
+      const lf = document.getElementById('list-founders');
+      const li = document.getElementById('list-investors');
+      if (mode === 'founders') {
+        lf.classList.remove('hidden'); li.classList.add('hidden');
+        bf.className = 'px-4 py-2 rounded-full text-xs font-semibold bg-sapphire text-ivory transition cursor-pointer';
+        bi.className = 'px-4 py-2 rounded-full text-xs font-medium text-muted hover:text-ivory transition cursor-pointer';
+      } else {
+        li.classList.remove('hidden'); lf.classList.add('hidden');
+        bi.className = 'px-4 py-2 rounded-full text-xs font-semibold bg-champagne text-obsidian transition cursor-pointer';
+        bf.className = 'px-4 py-2 rounded-full text-xs font-medium text-muted hover:text-ivory transition cursor-pointer';
+      }
+    }
+
+    // =========================================================================
+    // 7. LIVE MARKETS, TICKER & 7-DAY NIFTY 50 CANVAS CHART
+    // =========================================================================
+    const MARKETS = [
+      { sym: 'NIFTY 50', price: 23842.50, chg: 1.22, prefix: '', dec: 2 },
+      { sym: 'SENSEX', price: 78621.10, chg: 0.92, prefix: '', dec: 2 },
+      { sym: 'BANKNIFTY', price: 51410.40, chg: 0.74, prefix: '', dec: 2 },
+      { sym: 'GOLD (10g)', price: 73840, chg: 0.29, prefix: '₹', dec: 0 },
+      { sym: 'BTC / USD', price: 96411, chg: -0.62, prefix: '$', dec: 0 },
+      { sym: 'USD / INR', price: 84.32, chg: -0.06, prefix: '', dec: 2 }
+    ];
+
+    function renderMarkets() {
+      const grid = document.getElementById('marketKpiGrid');
+      const ticker = document.getElementById('homeTickerTrack');
+      if (grid) {
+        grid.innerHTML = MARKETS.map(m => {
+          const up = m.chg >= 0;
+          const val = m.prefix + m.price.toLocaleString('en-IN', { minimumFractionDigits: m.dec, maximumFractionDigits: m.dec });
+          return `
+            <div class="tilt-card rounded-2xl bg-surface glass-border p-4">
+              <div class="font-mono text-[10px] text-muted uppercase tracking-wider mb-1.5">${m.sym}</div>
+              <div class="text-lg font-bold text-ivory">${val}</div>
+              <div class="font-mono text-xs mt-1 ${up ? 'text-emeraldMint' : 'text-rose-400'}">${up ? '▲ +' : '▼ '}${m.chg.toFixed(2)}%</div>
+            </div>
+          `;
+        }).join('');
+      }
+      if (ticker) {
+        const html = MARKETS.map(m => {
+          const up = m.chg >= 0;
+          const val = m.prefix + m.price.toLocaleString('en-IN', { minimumFractionDigits: m.dec, maximumFractionDigits: m.dec });
+          return `<div class="flex items-center gap-2 px-5 font-mono text-xs"><span class="text-ivory font-semibold">${m.sym}</span><span class="text-muted">${val}</span><span class="${up ? 'text-emeraldMint' : 'text-rose-400'}">${up ? '+' : ''}${m.chg.toFixed(2)}%</span></div>`;
+        }).join('');
+        ticker.innerHTML = html + html;
+      }
+    }
+
+    function drawNiftyChart() {
+      const canvas = document.getElementById('niftyChart');
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const w = parent.clientWidth || 400;
+      const h = parent.clientHeight || 220;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const data = [23412, 23540, 23480, 23690, 23780, 23730, Math.round(MARKETS[0].price)];
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Today'];
+      const min = Math.min(...data) - 120;
+      const max = Math.max(...data) + 120;
+      const padX = 24, padTop = 20, padBottom = 28;
+      const plotW = w - padX * 2;
+      const plotH = h - padTop - padBottom;
+
+      const pts = data.map((v, i) => ({
+        x: padX + (i / (data.length - 1)) * plotW,
+        y: padTop + plotH - ((v - min) / (max - min)) * plotH
+      }));
+
+      const grad = ctx.createLinearGradient(0, padTop, 0, h - padBottom);
+      grad.addColorStop(0, 'rgba(0, 120, 255, 0.3)');
+      grad.addColorStop(1, 'rgba(0, 120, 255, 0)');
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, h - padBottom);
+      pts.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(pts[pts.length - 1].x, h - padBottom);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      pts.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.strokeStyle = '#00B8FF';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      pts.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = i === pts.length - 1 ? '#10B981' : '#00B8FF';
+        ctx.fill();
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(days[i], p.x, h - 8);
+      });
+    }
+
+    function updateClock() {
+      const el = document.getElementById('istClock');
+      if (el) el.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kolkata' });
+    }
+
+    setInterval(() => {
+      MARKETS.forEach(m => {
+        const delta = (Math.random() - 0.49) * 0.08;
+        m.price = Math.max(1, m.price * (1 + delta / 100));
+        m.chg = +(m.chg + delta).toFixed(2);
+      });
+      renderMarkets();
+      if (currentPage === 'markets') drawNiftyChart();
+    }, 4000);
+
+    // =========================================================================
+    // 8. MOGUL AI FINANCIAL ADVISOR (GEMINI API + INSTITUTIONAL FALLBACK)
+    // =========================================================================
+    const aiHistory = [];
+    const apiKey = ""; // Provided at runtime
+
+    function aiFallback(q) {
+      const t = q.toLowerCase();
+      if (t.includes('30') || t.includes('portfolio') || t.includes('allocation')) {
+        return 'For a 30-year-old growth investor in India, a strong baseline is <strong>60% Indian Equities</strong> (Nifty 50 + Flexi-cap), <strong>15% Global Equities</strong>, <strong>15% Debt/Liquid Funds</strong>, and <strong>10% Sovereign Gold</strong> — rebalanced semi-annually.';
+      }
+      if (t.includes('pitch') || t.includes('seed') || t.includes('startup')) {
+        return 'Seed investors prioritize four signals: <strong>1) Urgent market problem</strong>, <strong>2) Early verifiable traction</strong>, <strong>3) Healthy unit economics (LTV:CAC &gt; 3:1)</strong>, and <strong>4) Founder-market fit</strong> with a crisp 18-month use-of-funds roadmap.';
+      }
+      if (t.includes('real estate') || t.includes('equities')) {
+        return 'In India, <strong>equities</strong> offer superior liquidity and long-term compounding (~12–14% historical Nifty CAGR), while <strong>real estate</strong> provides leverage and tangible stability. Combining both with clear liquidity goals is optimal.';
+      }
+      return 'Sound wealth building relies on clear risk sizing, asset diversification, and execution discipline. You can book a 1-on-1 Strategy Call with our advisory desk via the <strong>Apply &amp; Contact</strong> page.';
+    }
+
+    async function sendAiMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      logEvent('CTA Click', 'Mogul AI Query');
+      appendChat(text, 'user');
+      input.value = '';
+      aiHistory.push({ role: 'user', parts: [{ text }] });
+
+      const tid = appendTyping();
+      let reply = '';
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: aiHistory,
+            systemInstruction: {
+              parts: [{ text: 'You are Mogul AI, the institutional financial and startup strategy advisor for MarketMogul (Bharat Wealth Solutions Pvt Ltd, founded by Somya Parsai). Keep answers crisp (under 110 words), sharp, and focused on Indian and global financial frameworks.' }]
+            }
+          })
+        });
+        if (!res.ok) throw new Error('Fallback');
+        const data = await res.json();
+        reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || aiFallback(text);
+      } catch {
+        await new Promise(r => setTimeout(r, 600));
+        reply = aiFallback(text);
+      }
+
+      document.getElementById(tid)?.remove();
+      appendChat(reply, 'ai');
+      aiHistory.push({ role: 'model', parts: [{ text: reply }] });
+    }
+
+    function usePromptChip(btn) {
+      document.getElementById('chatInput').value = btn.textContent.trim();
+      sendAiMessage();
+    }
+
+    function appendChat(html, role) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = role === 'user' ? 'flex justify-end' : 'flex gap-3 max-w-[90%]';
+      div.innerHTML = role === 'user'
+        ? `<div class="px-4 py-3 rounded-2xl rounded-tr-sm bg-sapphire text-ivory text-sm leading-relaxed max-w-[85%]">${html}</div>`
+        : `<div class="w-7 h-7 rounded-full bg-obsidian glass-border flex items-center justify-center font-mono text-[10px] text-champagne shrink-0">AI</div><div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-obsidian glass-border text-sm text-ivory/90 leading-relaxed">${html}</div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    let tCount = 0;
+    function appendTyping() {
+      const id = 'typing-' + (++tCount);
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = 'flex gap-3 items-center';
+      div.innerHTML = `<div class="w-7 h-7 rounded-full bg-obsidian glass-border flex items-center justify-center font-mono text-[10px] text-champagne shrink-0">AI</div><div class="px-4 py-3.5 rounded-2xl bg-obsidian glass-border flex gap-1.5"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return id;
+    }
+
+    // =========================================================================
+    // 9. FORMS, HIDDEN ADMIN DRAWER & GOOGLE SHEETS SYNC
+    // =========================================================================
+    const STORE_LOGS = 'mm_client_ready_logs_v1';
+    const STORE_VIS = 'mm_client_ready_vis_v1';
+    const STORE_HOOK = 'mm_client_ready_hook_v1';
+
+    function getVisitorId() {
+      let id = localStorage.getItem(STORE_VIS);
+      if (!id) {
+        id = 'VIS-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        localStorage.setItem(STORE_VIS, id);
+      }
+      return id;
+    }
+
+    function getDevice() {
+      return window.innerWidth < 640 ? 'Mobile' : window.innerWidth < 1024 ? 'Tablet' : 'Desktop';
+    }
+
+    function getLogs() {
+      try { return JSON.parse(localStorage.getItem(STORE_LOGS)) || []; }
+      catch { return []; }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(STORE_LOGS, JSON.stringify(logs.slice(0, 400)));
+    }
+
+    function logEvent(eventType, source, lead = {}) {
+      const now = new Date();
+      const entry = {
+        Timestamp: now.toISOString(),
+        Date: now.toISOString().split('T')[0],
+        Visitor_ID: getVisitorId(),
+        Event_Type: eventType,
+        Page_or_Element: source,
+        Name: lead.name || '',
+        Email: lead.email || '',
+        Phone: lead.phone || '',
+        Service_or_Sector: lead.service || '',
+        Message_Details: lead.message || '',
+        Target_Email: 'marketmogul@gmail.com',
+        Device_Type: getDevice()
+      };
+
+      const logs = getLogs();
+      logs.unshift(entry);
+      saveLogs(logs);
+
+      const hook = localStorage.getItem(STORE_HOOK);
+      if (hook) {
+        fetch(hook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry)
+        }).catch(() => {});
+      }
+    }
+
+    function switchFormTab(key) {
+      document.querySelectorAll('.fpanel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`fpanel-${key}`)?.classList.remove('hidden');
+      document.querySelectorAll('.ftab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-ftab') === key;
+        btn.className = active
+          ? 'ftab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-semibold bg-sapphire text-ivory transition cursor-pointer'
+          : 'ftab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs font-medium text-muted hover:text-ivory transition cursor-pointer';
+      });
+    }
+
+    function selectBookingTier(tierLabel) {
+      const sel = document.getElementById('bookingTierSelect');
+      if (sel) sel.value = tierLabel;
+      showToast(`Selected: ${tierLabel}`);
+    }
+
+    function handleFormSubmit(e, category) {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      if (fd.get('_gotcha')) return; // Honeypot spam check
+
+      const startupPrefix = fd.get('startupName') ? `[Startup: ${fd.get('startupName')}] ` : '';
+      const deckFile = form.querySelector('input[type="file"]')?.files?.[0]?.name;
+      const deckNote = deckFile ? ` [Pitch Deck: ${deckFile}]` : '';
+
+      logEvent(category, `Form: ${category}`, {
+        name: (fd.get('name') || '').trim(),
+        email: (fd.get('email') || '').trim(),
+        phone: (fd.get('phone') || 'N/A').trim(),
+        service: (fd.get('service') || category).trim(),
+        message: (startupPrefix + (fd.get('message') || 'Newsletter subscription') + deckNote).trim()
+      });
+
+      form.reset();
+      showToast(`${category} received! Our desk will respond within 24 hours.`);
+    }
+
+    // Hidden Admin Drawer Triggers: Ctrl + Shift + A OR Triple-Click Footer Copyright
+    const APPS_SCRIPT = `function doPost(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var data = JSON.parse(e.postData.contents);
+    var isLead = data.Email && data.Email.length > 0;
+    var sheetName = isLead ? "Leads & Entries" : "Visitor Activity";
+    var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Timestamp","Date","Visitor_ID","Event_Type","Page_or_Element","Name","Email","Phone","Service_or_Sector","Message_Details","Device_Type"]);
+    }
+    sheet.appendRow([data.Timestamp,data.Date,data.Visitor_ID,data.Event_Type,data.Page_or_Element,data.Name,data.Email,data.Phone,data.Service_or_Sector,data.Message_Details,data.Device_Type]);
+    return ContentService.createTextOutput(JSON.stringify({status:"ok"})).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({status:"error",message:err.toString()})).setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    function openAdminDrawer() {
+      document.getElementById('webhookUrlInput').value = localStorage.getItem(STORE_HOOK) || '';
+      document.getElementById('appsScriptTextarea').value = APPS_SCRIPT;
+      renderAdminTables();
+      openModal('adminDrawer');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        openAdminDrawer();
+      }
+    });
+
+    let copyClicks = 0, copyTimer;
+    document.getElementById('secretCopyrightTrigger').addEventListener('click', () => {
+      copyClicks++;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { copyClicks = 0; }, 600);
+      if (copyClicks === 3) {
+        copyClicks = 0;
+        openAdminDrawer();
+      }
+    });
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.apanel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`apanel-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.atab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-atab') === tab;
+        btn.className = active
+          ? 'atab-btn pb-3 border-b-2 border-sapphire text-ivory cursor-pointer'
+          : 'atab-btn pb-3 border-b-2 border-transparent text-muted hover:text-ivory cursor-pointer';
+      });
+    }
+
+    function renderAdminTables() {
+      const logs = getLogs();
+      const leads = logs.filter(l => l.Email);
+      const visits = logs.filter(l => !l.Email);
+      document.getElementById('adminLeadCount').textContent = leads.length;
+
+      document.getElementById('adminLeadsBody').innerHTML = leads.length
+        ? leads.map(l => `
+            <tr>
+              <td class="px-4 py-3 font-mono text-[11px] text-muted whitespace-nowrap">${l.Date}</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-sapphire/15 text-cyanGlow text-[10px]">${l.Event_Type}</span></td>
+              <td class="px-4 py-3 font-medium text-ivory">${l.Name}</td>
+              <td class="px-4 py-3"><div>${l.Email}</div><div class="text-[11px] text-muted">${l.Phone}</div></td>
+              <td class="px-4 py-3 max-w-xs"><div class="text-ivory/90">${l.Service_or_Sector}</div><div class="text-[11px] text-muted truncate">${l.Message_Details}</div></td>
+            </tr>`).join('')
+        : `<tr><td colspan="5" class="px-4 py-8 text-center text-muted">No leads logged yet.</td></tr>`;
+
+      document.getElementById('adminVisitorsBody').innerHTML = visits.length
+        ? visits.slice(0, 60).map(v => `
+            <tr>
+              <td class="px-4 py-2.5 font-mono text-[11px] text-muted">${new Date(v.Timestamp).toLocaleTimeString('en-IN')}</td>
+              <td class="px-4 py-2.5 font-mono text-[11px] text-champagne">${v.Visitor_ID}</td>
+              <td class="px-4 py-2.5">${v.Event_Type}</td>
+              <td class="px-4 py-2.5 text-muted">${v.Page_or_Element}</td>
+              <td class="px-4 py-2.5 text-muted">${v.Device_Type}</td>
+            </tr>`).join('')
+        : `<tr><td colspan="5" class="px-4 py-8 text-center text-muted">No visitor activity yet.</td></tr>`;
+    }
+
+    function saveWebhookUrl() {
+      const url = document.getElementById('webhookUrlInput').value.trim();
+      localStorage.setItem(STORE_HOOK, url);
+      showToast(url ? 'Google Sheets Web App URL saved!' : 'Webhook URL cleared.');
+    }
+
+    function copyAppsScript() {
+      const box = document.getElementById('appsScriptTextarea');
+      box.select();
+      document.execCommand('copy');
+      showToast('Google Apps Script copied to clipboard!');
+    }
+
+    function exportCsv(kind) {
+      const logs = getLogs();
+      const rows = kind === 'leads' ? logs.filter(l => l.Email) : logs.filter(l => !l.Email);
+      if (!rows.length) { showToast('No data to export yet.'); return; }
+      const headers = ['Timestamp','Date','Visitor_ID','Event_Type','Page_or_Element','Name','Email','Phone','Service_or_Sector','Message_Details','Device_Type'];
+      const csv = [headers.join(','), ...rows.map(r => headers.map(h => `"${String(r[h] || '').replace(/"/g, '""')}"`).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = kind === 'leads' ? 'MarketMogul_Leads.csv' : 'MarketMogul_Visitors.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${a.download}`);
+    }
+
+    function clearLogs() {
+      saveLogs([]);
+      renderAdminTables();
+      showToast('Local logs cleared.');
+    }
+
+    // =========================================================================
+    // 10. MODALS & TOAST
+    // =========================================================================
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openMogulXModal() { logEvent('CTA Click', 'Open MogulX Invite Modal'); openModal('mogulxModal'); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLogosAndAssets();
+      runPreloader();
+      initTiltPhysics();
+      renderServices();
+      renderMarkets();
+      updateClock();
+      setInterval(updateClock, 1000);
+      logEvent('Page Visit', 'Initial Visit: Home');
+    });
+
+    window.addEventListener('resize', () => {
+      if (currentPage === 'markets') drawNiftyChart();
+    });
+  </script>
+</body>
+</html>
